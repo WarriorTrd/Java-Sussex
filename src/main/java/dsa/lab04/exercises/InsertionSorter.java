@@ -17,9 +17,15 @@ public class InsertionSorter
     StaticSequence<Item> items,
     Comparator<Item> comparator)
   {
-    // TODO: Implement InsertionSorter.sort(
-    //                   StaticSequence<Item> items,
-    //                   Comparator<Item> comparator)
-  }
 
-}
+    for(int i = 1; i < items.size(); i++){
+      int j = i;
+      while(j > 0 && comparator.compare(items.get(j - 1), items.get(j)) >= 0){
+        items.swap(j - 1, j);
+        j--;
+      }
+    }
+
+  }}
+
+

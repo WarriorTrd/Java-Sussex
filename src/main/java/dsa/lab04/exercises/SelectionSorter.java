@@ -17,6 +17,16 @@ public class SelectionSorter
     StaticSequence<Item> items,
     Comparator<Item> comparator)
   {
+
+    for(int i = 0; i < items.size(); i++){
+      int min = i;
+      for(int j = i + 1; j < items.size(); j++){
+        if(comparator.compare(items.get(j),items.get(min))<0){
+          min = j;
+        }
+      }
+      items.swap(i, min);
+    }
     // TODO: Implement SelectionSorter.sort(
     //                   StaticSequence<Item> items,
     //                   Comparator<Item> comparator)

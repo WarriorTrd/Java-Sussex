@@ -185,9 +185,18 @@ public class DynamicArray<Item>
       throw new IndexOutOfBoundsException();
     }
 
-    // TODO: Implement DynamicArray.insert(int index, Item item)
-  }
+    if (this.capacity() == this.size())
+    {
+      this.resize(this.capacity() * 2);
+    }
+    for (int i = this.size(); i > index; i--)
+    {
+      this.items[i] = this.items[i - 1];
 
+    }
+    this.items[index] = item;
+    this.size++;
+  }
 
   @Override
   public Item remove(int index)
@@ -199,7 +208,20 @@ public class DynamicArray<Item>
     }
 
     // TODO: Implement DynamicArray.remove(index)
-    return null;
+    Item item = this.items[index];
+    this.size ()--;
+
+    for (int i = this.size(); i < index; i++)
+    {
+      this.items[i] = this.items[i + 1];
+    }
+    this.items[this.size()] = null;
+
+
+    if(this.size()<=this.capacity()/4)
+      this.resize(this.capacity()/2);
+
+    return item;
   }
 
 }
